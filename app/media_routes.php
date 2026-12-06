@@ -112,7 +112,7 @@ function media_route_index(): void
     $config = media_config();
     $q = is_string($_GET['q'] ?? null) ? media_clip(trim($_GET['q']), 128) : '';
     $items = media_items($q);
-    $stmt = db()->prepare('SELECT p.*,u.username AS owner,(SELECT COUNT(*) FROM playlistdatabase a WHERE a.idpl=p.idpl) AS item_count FROM playlistname p JOIN users u ON u.id=p.idu WHERE p.idu=? OR p.public=1 ORDER BY (p.idu=?) DESC,p.datetime DESC,p.idpl DESC LIMIT 100');
+    $stmt = db()->prepare('SELECT p.*,u.username AS owner,(SELECT COUNT(*) FROM playlistdatabase a WHERE a.idpl=p.idpl) AS item_count FROM playlistname p JOIN users u ON u.id=p.idu WHERE p.idu=? OR p.public=1 ORDER BY (p.idu=?) DESC,p.datetime DESC,p.idpl DESC');
     $stmt->execute([(int) $_SESSION['user_id'], (int) $_SESSION['user_id']]);
     $playlists = $stmt->fetchAll();
     media_page('Library');

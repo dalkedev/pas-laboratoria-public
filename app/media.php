@@ -181,7 +181,7 @@ function media_items(string $query = ''): array
         $sql .= " AND CONCAT_WS(' ',m.title,m." . $config['creator'] . ",t.name) LIKE ? ESCAPE '!'";
         $params[] = '%' . strtr($query, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
     }
-    $stmt = db()->prepare($sql . ' ORDER BY m.datetime DESC,m.' . $config['id'] . ' DESC LIMIT 100');
+    $stmt = db()->prepare($sql . ' ORDER BY m.datetime DESC,m.' . $config['id'] . ' DESC');
     $stmt->execute($params);
     return $stmt->fetchAll();
 }
