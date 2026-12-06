@@ -9,8 +9,10 @@ PHP and MySQL exercises with a Bootstrap interface. By default, there is one dat
 | [z3](public/z3/) | Visitor information and geolocation |
 | [z4](public/z4/) | Service monitoring |
 | [z5](public/z5/) | MyCloud |
+| [z6](public/z6/) | Media apps |
 | [z6a](public/z6a/) | MySpotify |
 | [z6b](public/z6b/) | MyNetflix |
+| [z7](https://dalke-124382.hox.pl/z7/) | AJAX and SSE (hosted) |
 
 ## Run locally
 
